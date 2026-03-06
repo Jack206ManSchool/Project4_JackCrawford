@@ -1,8 +1,11 @@
 from direct.showbase.ShowBase import ShowBase
+
+from panda3d.core import CollisionTraverser, CollisionHandlerPusher
 from panda3d.core import SamplerState
 
 import DefensePaths as defensePaths
 import SpaceJamClasses as spaceJamClasses
+import Player as playerClasses
 
 # Universe Color Keys
 # Blue = 1
@@ -24,42 +27,16 @@ class SpJm(ShowBase):
         # Toggles being in first or third person
         self.viewMode = True
 
-        # Creates Skybox / Universe
-        self.Universe = spaceJamClasses.Universe(self.loader, "Assets/Universe/Universe.x", self.render, 
-                                 "Universe", "Assets/Universe/UniverseBlue.png", (0, 0, 0), 15000)
+        self.SetScene()
 
-        # Creates Planets 1-6
-        self.Planet1 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
-                                              self.render, "Planet1", "Assets/Planets/Planet1.png", 
-                                              (5000, 0, 0), 350)
-        self.Planet2 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
-                                              self.render, "Planet2", "Assets/Planets/Planet2.png", 
-                                              (0, 5000, 0), 450)
-        self.Planet3 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
-                                              self.render, "Planet3", "Assets/Planets/Planet3.png", 
-                                              (0, 0, 5000), 250)
-        self.Planet4 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
-                                              self.render, "Planet4", "Assets/Planets/Planet4.png", 
-                                              (-5000, 0, 0), 550)
-        self.Planet5 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
-                                              self.render, "Planet5", "Assets/Planets/Planet5.png", 
-                                              (0, -5000, 0), 150)
-        self.Planet6 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
-                                              self.render, "Planet6", "Assets/Planets/Planet6.png", 
-                                              (0, 0, -5000), 650)
+        self.cTrav = CollisionTraverser()
+        self.cTrav.traverse(self.render)
 
-        # Creates Space Station
-        self.SpaceStation1 = spaceJamClasses.SpaceStation(self.loader, 
-                                                        "Assets/Space Station/spaceStation.x", 
-                                                        self.render, "Space Station", 
-                                                        "Assets/Space Station/SpaceStation1_Dif2.png", 
-                                                        (0, 0, 0), 75)
-        # Creates Spaceship/Player
-        self.Hero = spaceJamClasses.Spaceship(self.loader, 
-                                                        "Assets/Spaceships/Dumbledore.x", 
-                                                        self.render, "Hero", 
-                                                        "Assets/Spaceships/spacejet_C.png", 
-                                                        (-1050, -212, -700), 75)
+        self.pusher = CollisionHandlerPusher()
+        self.pusher.addCollider(self.Hero.collisionNode, self.Hero.modelNode)
+        self.cTrav.addCollider(self.Hero.collisionNode, self.pusher)
+
+        self.cTrav.showCollisions(self.render)
 
         # If true, create the Debug Axis Arrows        
         if renderDebugAxis == True:
@@ -97,6 +74,44 @@ class SpJm(ShowBase):
         # Sets input for changing viewmode
         self.accept('v', self.changeView)
 
+    def SetScene(self):
+        # Creates Skybox / Universe
+        self.Universe = spaceJamClasses.Universe(self.loader, "Assets/Universe/Universe.x", self.render, 
+                                 "Universe", "Assets/Universe/UniverseBlue.png", (0, 0, 0), 15000)
+
+        # Creates Planets 1-6
+        self.Planet1 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
+                                              self.render, "Planet1", "Assets/Planets/Planet1.png", 
+                                              (5000, 0, 0), 350)
+        self.Planet2 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
+                                              self.render, "Planet2", "Assets/Planets/Planet2.png", 
+                                              (0, 5000, 0), 450)
+        self.Planet3 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
+                                              self.render, "Planet3", "Assets/Planets/Planet3.png", 
+                                              (0, 0, 5000), 250)
+        self.Planet4 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
+                                              self.render, "Planet4", "Assets/Planets/Planet4.png", 
+                                              (-5000, 0, 0), 550)
+        self.Planet5 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
+                                              self.render, "Planet5", "Assets/Planets/Planet5.png", 
+                                              (0, -5000, 0), 150)
+        self.Planet6 = spaceJamClasses.Planet(self.loader, "Assets/Planets/protoPlanet.x", 
+                                              self.render, "Planet6", "Assets/Planets/Planet6.png", 
+                                              (0, 0, -5000), 650)
+
+        # Creates Space Station
+        self.SpaceStation1 = spaceJamClasses.SpaceStation(self.loader, 
+                                                        "Assets/Space Station/spaceStation.x", 
+                                                        self.render, "Space Station", 
+                                                        "Assets/Space Station/SpaceStation1_Dif2.png", 
+                                                        (0, 0, 0), 75)
+        # Creates Spaceship/Player
+        self.Hero = playerClasses.Spaceship(self.loader, self.taskMgr, self.accept,
+                                                        "Assets/Spaceships/Dumbledore.x", 
+                                                        self.render, "Hero", 
+                                                        "Assets/Spaceships/spacejet_C.png", 
+                                                        (-1050, -212, -700), 75)
+        
     def changeView(self):
         """ Sets camera to be first person or third person """
         if(self.viewMode):
