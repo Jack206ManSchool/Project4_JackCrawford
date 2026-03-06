@@ -18,7 +18,7 @@ class CollidableObject(PlacedObject):
         super(CollidableObject, self).__init__(loader, modelPath, parentNode, nodeName)
 
         self.collisionNode = self.modelNode.attachNewNode(CollisionNode(nodeName + '_cNode'))
-        self.collisionNode.show()
+        #self.collisionNode.show()
 
 class SphereCollideObject(CollidableObject):
 
@@ -34,7 +34,7 @@ class InverseSphereCollideObject(CollidableObject):
                  colPositionVec: Vec3, colRadius: float):
         super(InverseSphereCollideObject, self).__init__(loader, modelPath, parentNode, nodeName)
         self.collisionNode.node().addSolid(CollisionInvSphere(colPositionVec, colRadius))
-        self.collisionNode.show()
+        #self.collisionNode.show()
 
 class CapsuleCollidableObject(CollidableObject):
 

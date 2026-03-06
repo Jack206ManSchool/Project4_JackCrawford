@@ -61,9 +61,6 @@ class SpJm(ShowBase):
 
         # Sets up camera
         self.SetCamera()
-
-        # Runs function to set player input keys
-        self.Hero.setKeyBindings()
   
         # Sets the input keys 1, 2, 3, 4 to change the universe skybox
         self.accept("1", self.UniverseBlue)

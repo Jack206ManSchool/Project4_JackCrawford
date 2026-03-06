@@ -34,22 +34,40 @@ class Object(ShowBase):
         # Sets object Texture to objTex
         self.modelNode.setTexture(tex, 1)
 
-class Drone(Object):
+class Drone(SphereCollideObject):
 
     droneCount = 0
 
     # Initialises Drone Class
     def __init__(self, loader: Loader, modelPath: str, parentNode: NodePath, nodeName: str, 
         texPath: str, posVec: Vec3, scaleVec: float):
-        super().__init__(loader, modelPath, parentNode, nodeName, texPath, posVec, scaleVec)
 
-class Planet(Object):
+        super(Drone, self).__init__(loader, modelPath, parentNode, nodeName, Vec3(0, 0, 0), 3.5)
+        
+        self.modelNode.setPos(posVec)
+        self.modelNode.setScale(scaleVec)
+        self.modelNode.setName(nodeName)
+
+        tex = loader.loadTexture(texPath)
+        tex.setMagfilter(SamplerState.FT_nearest)
+        self.modelNode.setTexture(tex, 1)
+
+
+class Planet(SphereCollideObject):
 
     # Initialises Planet Class
     def __init__(self, loader: Loader, modelPath: str, parentNode: NodePath, nodeName: str, 
         texPath: str, posVec: Vec3, scaleVec: float):
 
-        super().__init__(loader, modelPath, parentNode, nodeName, texPath, posVec, scaleVec)
+        super(Planet, self).__init__(loader, modelPath, parentNode, nodeName, Vec3(0, 0, 0), 1.1)
+        
+        self.modelNode.setPos(posVec)
+        self.modelNode.setScale(scaleVec)
+        self.modelNode.setName(nodeName)
+
+        tex = loader.loadTexture(texPath)
+        tex.setMagfilter(SamplerState.FT_nearest)
+        self.modelNode.setTexture(tex, 1)
 
 class Universe(InverseSphereCollideObject):
 

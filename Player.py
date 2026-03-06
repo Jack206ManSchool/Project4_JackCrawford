@@ -24,7 +24,10 @@ class Spaceship(SphereCollideObject):
         tex.setMagfilter(SamplerState.FT_nearest)
         self.modelNode.setTexture(tex, 1)
 
+        self.shipThrustSpeed = 5
 
+        # Runs function to set player input keys
+        self.setKeyBindings()
 
     def setKeyBindings(self):
         """ All of our keybindings for our ship's movement """
@@ -32,6 +35,9 @@ class Spaceship(SphereCollideObject):
         # Forward movement
         self.accept('space', self.Thrust, [1])
         self.accept('space-up', self.Thrust, [0])
+
+        self.accept('r', self.thrustRate, [1])
+        self.accept('r-up', self.thrustRate, [0])
 
         # Left-Right turning
         self.accept('a', self.leftTurn, [1])
@@ -60,14 +66,20 @@ class Spaceship(SphereCollideObject):
 
     def ApplyThrust(self, task):
         """ Moves the ship forward """
-        rate = 5
 
         trajectory = self.returnDown()
 
-        self.modelNode.setFluidPos((self.modelNode.getPos() + trajectory * rate))
+        self.modelNode.setFluidPos((self.modelNode.getPos() + trajectory * self.shipThrustSpeed))
 
         return Task.cont
 
+    def thrustRate(self, keyDown):
+        """ Adds tasks that change the ship speed """
+        if keyDown:
+            self.shipThrustSpeed = 20
+        else:
+            self.shipThrustSpeed = 5
+    
     def leftTurn(self, keyDown):
         """ Adds tasks that turn the ship left """
         if keyDown:
