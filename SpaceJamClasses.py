@@ -34,7 +34,19 @@ class Object(ShowBase):
         # Sets object Texture to objTex
         self.modelNode.setTexture(tex, 1)
 
+    def selflessInit(loader: Loader, nodeName: str, 
+        texPath: str, posVec: Vec3, scaleVec: float, modelNode):
+        """ Re-adds some object refactoring after changing objects to collision classes"""
+        modelNode[0].setPos(posVec)
+        modelNode[0].setScale(scaleVec)
+        modelNode[0].setName(nodeName)
+
+        tex = loader.loadTexture(texPath)
+        tex.setMagfilter(SamplerState.FT_nearest)
+        modelNode[0].setTexture(tex, 1)
+
 class Drone(SphereCollideObject):
+    """Drone Object"""
 
     droneCount = 0
 
@@ -44,16 +56,13 @@ class Drone(SphereCollideObject):
 
         super(Drone, self).__init__(loader, modelPath, parentNode, nodeName, Vec3(0, 0, 0), 3.5)
         
-        self.modelNode.setPos(posVec)
-        self.modelNode.setScale(scaleVec)
-        self.modelNode.setName(nodeName)
+        # Turns modelNode into a list so I can pass by reference
+        a = [self.modelNode]
 
-        tex = loader.loadTexture(texPath)
-        tex.setMagfilter(SamplerState.FT_nearest)
-        self.modelNode.setTexture(tex, 1)
-
+        Object.selflessInit(loader, nodeName, texPath, posVec, scaleVec, a)
 
 class Planet(SphereCollideObject):
+    """Planet Object"""
 
     # Initialises Planet Class
     def __init__(self, loader: Loader, modelPath: str, parentNode: NodePath, nodeName: str, 
@@ -61,30 +70,26 @@ class Planet(SphereCollideObject):
 
         super(Planet, self).__init__(loader, modelPath, parentNode, nodeName, Vec3(0, 0, 0), 1.1)
         
-        self.modelNode.setPos(posVec)
-        self.modelNode.setScale(scaleVec)
-        self.modelNode.setName(nodeName)
-
-        tex = loader.loadTexture(texPath)
-        tex.setMagfilter(SamplerState.FT_nearest)
-        self.modelNode.setTexture(tex, 1)
+        # Turns modelNode into a list so I can pass by reference
+        a = [self.modelNode]
+        
+        Object.selflessInit(loader, nodeName, texPath, posVec, scaleVec, a)
 
 class Universe(InverseSphereCollideObject):
+    """Universe Object"""
 
     # Initialises Universe Class
     def __init__(self, loader: Loader, modelPath: str, parentNode: NodePath, nodeName: str, 
         texPath: str, posVec: Vec3, scaleVec: float):
         super(Universe, self).__init__(loader, modelPath, parentNode, nodeName, Vec3(0, 0, 0), 0.9)
         
-        self.modelNode.setPos(posVec)
-        self.modelNode.setScale(scaleVec)
-        self.modelNode.setName(nodeName)
-
-        tex = loader.loadTexture(texPath)
-        tex.setMagfilter(SamplerState.FT_nearest)
-        self.modelNode.setTexture(tex, 1)
+        # Turns modelNode into a list so I can pass by reference
+        a = [self.modelNode]
+        
+        Object.selflessInit(loader, nodeName, texPath, posVec, scaleVec, a)
 
 class SpaceStation(CapsuleCollidableObject):
+    """Space Station Object"""
 
     # Initialises Space Station Class
     def __init__(self, loader: Loader, modelPath: str, parentNode: NodePath, nodeName: str, 
@@ -93,10 +98,7 @@ class SpaceStation(CapsuleCollidableObject):
         super(SpaceStation, self).__init__(loader, modelPath, parentNode, nodeName, 
                                            1, -1, 5, 1, -1, -5, 10)
 
-        self.modelNode.setPos(posVec)
-        self.modelNode.setScale(scaleVec)
-        self.modelNode.setName(nodeName)
-
-        tex = loader.loadTexture(texPath)
-        tex.setMagfilter(SamplerState.FT_nearest)
-        self.modelNode.setTexture(tex, 1)
+        # Turns modelNode into a list so I can pass by reference
+        a = [self.modelNode]
+        
+        Object.selflessInit(loader, nodeName, texPath, posVec, scaleVec, a)

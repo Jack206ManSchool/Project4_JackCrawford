@@ -34,6 +34,7 @@ class InverseSphereCollideObject(CollidableObject):
                  colPositionVec: Vec3, colRadius: float):
         super(InverseSphereCollideObject, self).__init__(loader, modelPath, parentNode, nodeName)
         self.collisionNode.node().addSolid(CollisionInvSphere(colPositionVec, colRadius))
+        # When uncommented, show collision border on the universe object
         #self.collisionNode.show()
 
 class CapsuleCollidableObject(CollidableObject):

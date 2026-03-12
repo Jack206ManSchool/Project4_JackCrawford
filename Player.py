@@ -16,13 +16,10 @@ class Spaceship(SphereCollideObject):
 
         self.taskManager = taskMgr
         self.accept = accept
-        self.modelNode.setPos(posVec)
-        self.modelNode.setScale(scaleVec)
-        self.modelNode.setName(nodeName)
-
-        tex = loader.loadTexture(texPath)
-        tex.setMagfilter(SamplerState.FT_nearest)
-        self.modelNode.setTexture(tex, 1)
+        # Turns modelNode into a list so I can pass by reference
+        a = [self.modelNode]
+        
+        Object.selflessInit(loader, nodeName, texPath, posVec, scaleVec, a)
 
         self.shipThrustSpeed = 5
 

@@ -14,6 +14,7 @@ import Player as playerClasses
 # Red = 4
 
 # Push "V" to toggle between first and third person
+# Hold "R" to speed up
 
 class SpJm(ShowBase):
 
@@ -27,6 +28,7 @@ class SpJm(ShowBase):
         # Toggles being in first or third person
         self.viewMode = True
 
+        # Creates game objects
         self.SetScene()
 
         self.cTrav = CollisionTraverser()
@@ -72,6 +74,8 @@ class SpJm(ShowBase):
         self.accept('v', self.changeView)
 
     def SetScene(self):
+        """Creates all game objects for the scene"""
+
         # Creates Skybox / Universe
         self.Universe = spaceJamClasses.Universe(self.loader, "Assets/Universe/Universe.x", self.render, 
                                  "Universe", "Assets/Universe/UniverseBlue.png", (0, 0, 0), 15000)
